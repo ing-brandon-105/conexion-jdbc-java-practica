@@ -15,8 +15,8 @@ public class EjemploConexionJDBC {
         
         // Credenciales de acceso a la base de datos
         String usuario = "root"; // Usuario de MySQL
-        String password = "henry"; // Contraseña del usuario de MySQL
-        String url = "jdbc:mysql://localhost:3306/ejemplo_seguridad"; // URL de conexión a la base de datos
+        String password = "ingbrandon105"; // Contraseña del usuario de MySQL modifico contraseña
+        String url = "jdbc:mysql://localhost:3306/inventario_db?useUnicode=true&characterEncoding=UTF-8";  // URL de conexión a la base de datos modifico el nombre a mi base de datos
 
         // Variables necesarias para la conexión y ejecución de consultas
         Connection conexion; // Objeto que representa la conexión a la base de datos
@@ -41,11 +41,11 @@ public class EjemploConexionJDBC {
             // Crear un objeto Statement para ejecutar consultas SQL
             statement = conexion.createStatement();
 
-            // Ejecutar una sentencia SQL para insertar un nuevo registro en la tabla "artista"
-            statement.executeUpdate("INSERT INTO artista(Nombre, Genero_Musical) VALUES('Jose', 'Popular')");
+            // Ejecutar una sentencia SQL para insertar un nuevo registro en mi tabla "almacen"
+            //statement.executeUpdate("INSERT INTO almacen(Nombre, descripcion) VALUES('Almacen prueba', 'hola profersor cree este nuevo registro')");//profe esta linea esta comentada al inicio para evitar duplicado de insert
 
-            // Ejecutar una consulta SQL para obtener todos los registros de la tabla "artista"
-            rs = statement.executeQuery("SELECT * FROM artista");
+            // Ejecutar una consulta SQL para obtener todos los registros de la tabla "almacen"
+            rs = statement.executeQuery("SELECT * FROM almacen");
 
             // Mueve el cursor del ResultSet al primer resultado
             rs.next(); 
@@ -53,7 +53,7 @@ public class EjemploConexionJDBC {
             // Iterar sobre los resultados de la consulta y mostrarlos en consola
             do {
                 // Imprime los datos del artista obtenidos de la base de datos
-                System.out.println(rs.getInt("ID_Artista") + " : " + rs.getString("Nombre") + " : " + rs.getString("Genero_Musical"));
+                System.out.println(rs.getInt("id_almacen") + " : " + rs.getString("nombre") + " : " + rs.getString("descripcion"));
             } while (rs.next()); // Continúa recorriendo el ResultSet mientras haya más registros
 
         } catch (SQLException sQLException) {
